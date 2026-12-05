@@ -19,6 +19,18 @@ PixelLab only. The full guide is `docs/PAPERDOLL.md`.
   frames cannot fit one sheet, and `stale` when a source is regenerated. Regenerating a base or a loop means redrawing every layer
   over it: say so, with the cost, before doing it.
 
+## PixelLab's own equipment
+
+PixelLab now keeps items itself (December 2026, experimental upstream): a
+`state` with `"paperdoll": true` draws a character bare and takes its outfit
+apart into items, and `equipment` assets download them, draw new ones, or
+put one on a loop. Prefer it when the person wants the outfit a character
+was drawn in split into parts, or items PixelLab redraws on each loop's
+motion. Prefer a `layer` when every item must be painted on one sheet to
+match, or the character is not on PixelLab. Head, hair and back items grow
+the character's canvas (64 to 96 and 100px seen), so make them before its loops.
+Read `docs/CHARACTERS.md`, "Equipment", for shapes and measured costs.
+
 ## Choosing how to make an item
 
 | Item | Use |

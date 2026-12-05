@@ -287,8 +287,9 @@ near-identical minus `template_id`. States and `pro` animations are still
 that assumption, pending a live check.
 `objectPro`'s own place in `pixelkiln adopt` is not modeled yet. (N distinct
 objects from one call, PixelLab's Object Creator "pack", is the `1dir`
-`batch` field above.) `pixelkiln gallery --edit` offers "+ New state" and
-"+ New animation" on a `character` or `objectPro` base/state's drawer, same
+`batch` field above.) `pixelkiln gallery --edit` offers "+ New state" (with a paperdoll box on a
+`character`), "+ New animation" and, on a `character`, "+ Equipment item" on a
+base/state's drawer, and "+ Put an item on this loop" on a loop's, same
 family, same manifest-only write "+ New revision" does — it writes the
 `asset.state`/`asset.animation` fields above (minus `startFrame`/`endFrame`
 and template `outline`/`shading`/`detail`, which need a manifest-relative

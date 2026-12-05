@@ -56,7 +56,7 @@ hashes.
 - When an asset declares `revision`, read the revision reference, require its
   parent gate to pass, and never bypass a `blocked` plan. Generate or approve
   the parent explicitly before re-planning the child.
-- A character `state`, `animation`, `portrait`, `outfit`, `mirror`, or pro
+- A character `state`, `animation`, `portrait`, `outfit`, `equipment`, `mirror`, or pro
   `styleCharacter` is a dependent asset the same way: one `pixelkiln gen` runs the waves in order
   and stops when the budget cannot cover the next one. Before declaring the
   east-facing loop of a character, check whether a `mirror` of the west one

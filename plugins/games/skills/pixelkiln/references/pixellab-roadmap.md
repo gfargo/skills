@@ -582,6 +582,39 @@ missing:
   Aseprite. pixelkiln has no frame-set concatenation; `lastFrame` can pin a
   clip's ending to another clip's frame file, but the two sets stay separate.
 
+## December 2026: new upstream surfaces
+
+Found on 5 December 2026 by comparing PixelLab's live MCP tool list (157
+tools) and OpenAPI document (149 paths) with PixelKiln's source. The routes
+and fields are listed in the validation ledger and in ENDPOINTS.md,
+"Upstream additions, December 2026". In rough order of value:
+
+- **Character equipment** (`character_equipment`,
+  `/characters/{id}/equipment/*`, `paperdoll_base` on
+  `create-character-state`). Swappable items, each its own layer per
+  direction and frame, worn on the character and its loops. This is
+  PixelLab's own version of what PixelKiln's paperdoll fitting does by hand
+  (docs/PAPERDOLL.md), and the closest match to the modular-character
+  direction. Chosen as the next thing to wrap.
+- **New `animate-character` controls**: `template_action` (ten website
+  template actions on PixMiniMax and v3), `direction_prompts` (one prompt
+  per direction, also on object animations) and `motion_adjustments` (the
+  skeleton-v3 motion sliders). Each is a field on a loop PixelKiln already
+  sends.
+- **Pixen** create and edit at 1 generation, and `generate-8-rotations-v3`
+  for loose sprites. Cheap ways to make and turn one sprite.
+- **Road sets, building kits, and kept terrains** on `create-tiles-pro`
+  (`tile_feature: "roads" | "building"`, `keep_terrain_from`). Each
+  returns per-tile placement rules that `pack --format godot` could turn
+  into terrain sets.
+- **Rooms** (`create_room`, `cut_out_room_furniture`). A furnished room at
+  20 to 30 generations. The nearest the public API has come to Map
+  Workshop's interior scenes (below).
+- **Free upkeep and export**: canvas resize, duplicate, ungroup, and
+  PixelLab's own ZIP, spritesheet, .aseprite and GIF exports. `pack`
+  already writes its own sheets, so these matter only for a `.aseprite`
+  file or an outfit export.
+
 ## Map Workshop (scene composition)
 
 PixelLab's actual scene-building surface: lay out a tile floor, place
@@ -643,3 +676,6 @@ result into a `SkeletonSetSchema` file) — worth scoping once the base
   schemas — unrelated to game-asset generation. Nothing to build here.
 - Lip-sync/vocal-animation/talking-gif are named as out of scope in
   docs/PIXELLAB.md, with no in-flight work.
+- The **`sandbox_*` and `chat_*` MCP tools** (December 2026) run code and
+  playtests in a Game Builder project and read its chat. Same product as
+  above; nothing to build.
